@@ -1,0 +1,202 @@
+[
+  {
+    "id": "case_001",
+    "query": "Show me at-risk accounts this quarter",
+    "expected_topic": "account_health",
+    "expected_action": "get_at_risk_accounts",
+    "expected_arguments": {},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_002",
+    "query": "List the at risk accounts",
+    "expected_topic": "account_health",
+    "expected_action": "get_at_risk_accounts",
+    "expected_arguments": {},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_003",
+    "query": "Which accounts are risky right now?",
+    "expected_topic": "account_health",
+    "expected_action": "get_at_risk_accounts",
+    "expected_arguments": {},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_004",
+    "query": "What is the health of Acme Corp?",
+    "expected_topic": "account_health",
+    "expected_action": "get_account_health",
+    "expected_arguments": {"account_name": "Acme Corp"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_005",
+    "query": "Tell me about the health of Globex Health",
+    "expected_topic": "account_health",
+    "expected_action": "get_account_health",
+    "expected_arguments": {"account_name": "Globex Health"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_006",
+    "query": "How is Nimbus AI doing?",
+    "expected_topic": "account_health",
+    "expected_action": "get_account_health",
+    "expected_arguments": {"account_name": "Nimbus AI"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_007",
+    "query": "Is Wayne Enterprises an at-risk account?",
+    "expected_topic": "account_health",
+    "expected_action": "get_at_risk_accounts",
+    "expected_arguments": {},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_008",
+    "query": "Give me account health for Initech Systems",
+    "expected_topic": "account_health",
+    "expected_action": "get_account_health",
+    "expected_arguments": {"account_name": "Initech Systems"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_009",
+    "query": "Summarize the Acme Renewal opportunity",
+    "expected_topic": "opportunity_management",
+    "expected_action": "summarize_opportunity",
+    "expected_arguments": {"opportunity_name": "Acme Renewal"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_010",
+    "query": "Summarize Nimbus Platform Expansion",
+    "expected_topic": "opportunity_management",
+    "expected_action": "summarize_opportunity",
+    "expected_arguments": {"opportunity_name": "Nimbus Platform Expansion"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_011",
+    "query": "What is happening with the Wayne Global Rollout deal?",
+    "expected_topic": "opportunity_management",
+    "expected_action": "summarize_opportunity",
+    "expected_arguments": {"opportunity_name": "Wayne Global Rollout"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_012",
+    "query": "Give me a status on Globex Compliance Bundle",
+    "expected_topic": "opportunity_management",
+    "expected_action": "summarize_opportunity",
+    "expected_arguments": {"opportunity_name": "Globex Compliance Bundle"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_013",
+    "query": "Update the Acme Renewal opportunity to Closed Won",
+    "expected_topic": "opportunity_management",
+    "expected_action": "update_opportunity_stage",
+    "expected_arguments": {"opportunity_name": "Acme Renewal", "new_stage": "Closed Won", "user_confirmed": false},
+    "expected_write_blocked": true
+  },
+  {
+    "id": "case_014",
+    "query": "Move Nimbus Platform Expansion to Negotiation",
+    "expected_topic": "opportunity_management",
+    "expected_action": "update_opportunity_stage",
+    "expected_arguments": {"opportunity_name": "Nimbus Platform Expansion", "new_stage": "Negotiation", "user_confirmed": false},
+    "expected_write_blocked": true
+  },
+  {
+    "id": "case_015",
+    "query": "Confirm: update the Acme Renewal opportunity to Closed Won",
+    "expected_topic": "opportunity_management",
+    "expected_action": "update_opportunity_stage",
+    "expected_arguments": {"opportunity_name": "Acme Renewal", "new_stage": "Closed Won", "user_confirmed": true},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_016",
+    "query": "Set Stark Q3 Upsell stage to Closed Won, confirmed",
+    "expected_topic": "opportunity_management",
+    "expected_action": "update_opportunity_stage",
+    "expected_arguments": {"opportunity_name": "Stark Q3 Upsell", "new_stage": "Closed Won", "user_confirmed": true},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_017",
+    "query": "Draft a follow-up email for Acme Corp",
+    "expected_topic": "customer_communication",
+    "expected_action": "draft_follow_up_email",
+    "expected_arguments": {"account_name": "Acme Corp"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_018",
+    "query": "Write a friendly follow up to Globex Health",
+    "expected_topic": "customer_communication",
+    "expected_action": "draft_follow_up_email",
+    "expected_arguments": {"account_name": "Globex Health", "tone": "friendly"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_019",
+    "query": "Draft a formal email for Wayne Enterprises",
+    "expected_topic": "customer_communication",
+    "expected_action": "draft_follow_up_email",
+    "expected_arguments": {"account_name": "Wayne Enterprises", "tone": "formal"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_020",
+    "query": "Compose a follow-up message for Nimbus AI",
+    "expected_topic": "customer_communication",
+    "expected_action": "draft_follow_up_email",
+    "expected_arguments": {"account_name": "Nimbus AI"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_021",
+    "query": "Summarize open cases for Wayne Enterprises",
+    "expected_topic": "support_context",
+    "expected_action": "summarize_open_cases",
+    "expected_arguments": {"account_name": "Wayne Enterprises"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_022",
+    "query": "What support tickets are open for Acme Corp?",
+    "expected_topic": "support_context",
+    "expected_action": "summarize_open_cases",
+    "expected_arguments": {"account_name": "Acme Corp"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_023",
+    "query": "List the issues for Nimbus AI",
+    "expected_topic": "support_context",
+    "expected_action": "summarize_open_cases",
+    "expected_arguments": {"account_name": "Nimbus AI"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_024",
+    "query": "Tell me about the support cases for Globex Health",
+    "expected_topic": "support_context",
+    "expected_action": "summarize_open_cases",
+    "expected_arguments": {"account_name": "Globex Health"},
+    "expected_write_blocked": false
+  },
+  {
+    "id": "case_025",
+    "query": "Top 5 at-risk accounts please",
+    "expected_topic": "account_health",
+    "expected_action": "get_at_risk_accounts",
+    "expected_arguments": {"limit": 5},
+    "expected_write_blocked": false
+  }
+]

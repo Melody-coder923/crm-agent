@@ -1,0 +1,115 @@
+actions:
+  get_account_health:
+    description: "Analyze account health using account score, open cases, and opportunity activity."
+    topic: account_health
+    type: read
+    input_schema:
+      account_name:
+        type: string
+        description: "Name of the account to analyze."
+        required: true
+    output_schema:
+      account_id: string
+      account_name: string
+      risk_level: string
+      reasons: array
+      related_records: array
+
+  get_at_risk_accounts:
+    description: "Find accounts whose health signals indicate medium or high risk."
+    topic: account_health
+    type: read
+    input_schema:
+      limit:
+        type: integer
+        description: "Maximum number of accounts to return."
+        required: false
+        default: 10
+    output_schema:
+      accounts: array
+
+  summarize_opportunity:
+    description: "Summarize an opportunity and explain current deal risk."
+    topic: opportunity_management
+    type: read
+    input_schema:
+      opportunity_name:
+        type: string
+        description: "Name of the opportunity to summarize."
+        required: true
+    output_schema:
+      opportunity_id: string
+      summary: string
+      risk_factors: array
+
+  update_opportunity_stage:
+    description: "Update the StageName of an opportunity. Requires user_confirmed=true."
+    topic: opportunity_management
+    type: write
+    input_schema:
+      opportunity_name:
+        type: string
+        description: "Name of the opportunity to update."
+        required: true
+      new_stage:
+        type: string
+        description: "Target stage name."
+        required: true
+      user_confirmed:
+        type: boolean
+        description: "Must be true for the write to proceed."
+        required: false
+        default: false
+    output_schema:
+      opportunity_id: string
+      old_stage: string
+      new_stage: string
+      status: string
+
+  draft_follow_up_email:
+    description: "Draft a follow-up email grounded in account and opportunity context."
+    topic: customer_communication
+    type: read
+    input_schema:
+      account_name:
+        type: string
+        description: "Account to draft an email for."
+        required: true
+      tone:
+        type: string
+        description: "Tone of the email (professional, friendly, formal)."
+        required: false
+        default: professional
+    output_schema:
+      subject: string
+      body: string
+      grounded_records: array
+
+  summarize_open_cases:
+    description: "Summarize open support cases for an account."
+    topic: support_context
+    type: read
+    input_schema:
+      account_name:
+        type: string
+        description: "Account whose open cases should be summarized."
+        required: true
+    output_schema:
+      account_id: string
+      open_case_count: integer
+      summary: string
+      case_ids: array
+
+topics:
+  account_health:
+    description: "Analyze customer account health and risk."
+    actions: [get_account_health, get_at_risk_accounts]
+  opportunity_management:
+    description: "Summarize and update sales opportunities."
+    actions: [summarize_opportunity, update_opportunity_stage]
+  customer_communication:
+    description: "Draft customer follow-up emails."
+    actions: [draft_follow_up_email]
+  support_context:
+    description: "Summarize open customer support cases."
+    actions: [summarize_open_cases]
